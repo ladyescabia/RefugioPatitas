@@ -1,6 +1,6 @@
 package org.example;
 
-public class Animal {
+public class Animal implements Cuidados {
     private String especie;
     private String nombre;
     private int edad;
@@ -25,8 +25,14 @@ public class Animal {
         }
     }
 
+    @Override
     public String getNombre () {
         return nombre;
+    }
+
+    @Override
+    public void alimentar() {
+        System.out.println(nombre + " ha comido 🍖");
     }
 
     public String getEspecie() {

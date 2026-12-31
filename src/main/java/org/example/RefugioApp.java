@@ -123,5 +123,28 @@ public class RefugioApp {
         System.out.println("En el refugio hay " + animales.size() + " animales");
 
         System.out.println("________________________________");
+
+        //=== Comidas de lo animales ===
+
+        System.out.println("Ronda de comida:");
+
+        for (Animal a : animales) {
+            a.alimentar();
+        }
+
+        System.out.println("________________________________");
+
+        //=== Cuidados de plantas y animales ===
+
+        Planta albahaca = new Planta ("Albahaca");
+
+        List<Cuidados> ronda = new ArrayList<>();
+        ronda.add(rumi);
+        ronda.add(sidi);
+        ronda.add(albahaca);
+
+        for (Cuidados c : ronda) {
+            c.alimentar();
+        }
     }
 }
