@@ -1,40 +1,59 @@
 package org.example;
 
 public class Animal {
+    private String especie;
     private String nombre;
     private int edad;
-    private String especie;
     private boolean estado;
 
     public Animal(String nombre, int edad, String especie) {
+        this.especie = especie;
         this.nombre = nombre;
         this.edad = edad;
-        this.especie = especie;
         this.estado = false;
     }
 
-    public int getedad() {
+    public int getEdad() {
         return edad;
     }
 
-    public void setedad(int edad) {
-        if (edad > 0) {
-            this.edad = edad;
+    public void setEdad(int edad) {
+        if (edad < 0 || edad > 30) {
+            System.out.println("Edad no válida: debe estar entre 0 y 30");
         } else {
-            System.out.println("La edad no puede ser negativa");
+            this.edad = edad;
         }
     }
 
-    public void setedad(int edad) {
-        if (edad < 30) {
-            this.edad = edad;
+    public String getNombre () {
+        return nombre;
+    }
+
+    public String getEspecie() {
+        return especie;
+    }
+
+    public boolean isEstado() {
+        return estado;
+    }
+
+    public void adoptar() {
+        if (!estado) {
+            estado = true;
+            System.out.println("¡" + nombre + " ha encontrado un hogar!");
         } else {
-            System.out.println("Máximo de edad superado");
+            System.out.println(nombre + " ya tenía familia");
         }
     }
 
     @Override
     public String toString() {
-        return especie + "- Nombre: " + nombre + " (edad: " + edad + ") Adoptado: " + estado;
+        String textoEstado;
+        if (estado) {
+            textoEstado = "Adoptado \uD83C\uDFE0";
+        } else {
+            textoEstado = "En adopción 🐾";
+        }
+        return especie + " - Nombre: " + nombre + " (edad: " + edad + ") " + textoEstado;
     }
 }
